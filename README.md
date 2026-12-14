@@ -2,7 +2,7 @@
 
 **Interactive page:** https://cad281.github.io/ese123-lab7/
 
-All labs: [⌂ Home](https://cad281.github.io/ese123-fall2026/) · [Lab 1: DC Power & Ohm's Law](https://cad281.github.io/ese123-lab1/) · [Lab 2: Digital Multimeter](https://cad281.github.io/ese123-lab2/) · [Lab 3: SPICE & Soldering](https://cad281.github.io/ese123-lab3/) · [Lab 4: Function Generator & Scope](https://cad281.github.io/ese123-lab4/) · [Lab 5: Capacitors & Scope](https://cad281.github.io/ese123-lab5/) · [Lab 6: Operational Amplifiers](https://cad281.github.io/ese123-lab6/) · [Lab 7: Assembly Language & Buzzer](https://cad281.github.io/ese123-lab7/) · [Lab 8: SOS in C](https://cad281.github.io/ese123-lab8/) · [Lab 9: Stopwatch & Timer](https://cad281.github.io/ese123-lab9/) · [Lab 10: Crystal & Clock](https://cad281.github.io/ese123-lab10/) · [Lab 11: ADC & USB Charger](https://cad281.github.io/ese123-lab11/) · [Lab 12: USB-C & Final Assembly](https://cad281.github.io/ese123-lab12/)
+All labs: [⌂ Home](https://cad281.github.io/ese123-fall2026/) · [Lecture notes](https://cad281.github.io/ese123-fall2026/lecture/) · [Lab 1: DC Power & Ohm's Law](https://cad281.github.io/ese123-lab1/) · [Lab 2: Digital Multimeter](https://cad281.github.io/ese123-lab2/) · [Lab 3: SPICE & Soldering](https://cad281.github.io/ese123-lab3/) · [Lab 4: Function Generator & Scope](https://cad281.github.io/ese123-lab4/) · [Lab 5: Capacitors & Scope](https://cad281.github.io/ese123-lab5/) · [Lab 6: Operational Amplifiers](https://cad281.github.io/ese123-lab6/) · [Lab 7: Assembly Language & Buzzer](https://cad281.github.io/ese123-lab7/) · [Lab 8: SOS in C](https://cad281.github.io/ese123-lab8/) · [Lab 9: Stopwatch & Timer](https://cad281.github.io/ese123-lab9/) · [Lab 10: Crystal & Clock](https://cad281.github.io/ese123-lab10/) · [Lab 11: ADC & USB Charger](https://cad281.github.io/ese123-lab11/) · [Lab 12: USB-C & Final Assembly](https://cad281.github.io/ese123-lab12/)
 
 A TA-written guide for ESE 123 students: **what** you do in Lab 7, **why** it matters and **how** to do it. The interactive page runs the handout's assembly programs in a step-by-step microcontroller simulator, shows the buzzer pin on a scope, plays the tone, encodes LDI into machine code, and counts delay-loop cycles.
 
@@ -314,3 +314,87 @@ Same concepts as the pre-lab and report, with new numbers (not the real assignme
 
 ---
 *Made for ESE 123 students by a TA. Simulated values are ideal; your measured frequency will differ slightly because the internal oscillator isn't exact.*
+
+<!--XQ-START-->
+## Lecture notes & exam practice
+
+Read first (from the [ESE 123 lecture notes](https://cad281.github.io/ese123-fall2026/lecture/)):
+
+- [14. Analog vs digital & number systems](https://cad281.github.io/ese123-fall2026/lecture/#numbers): Analog signals are voltages proportional to something real. Digital signals use a few discrete levels, usually two (binary). Computers count…
+- [15. Microcontrollers, the ALU & assembly language](https://cad281.github.io/ese123-fall2026/lecture/#mcu): A microcontroller is a whole small computer on one chip: CPU, memory (flash + RAM) and peripherals (I/O pins, timers, ADC…). Its ALU does si…
+
+### Exam-style questions for Lab 7
+
+**Q1** (Practice Q17). Assembly code: (select all that apply)is a step by step listing of the actual instructions the microcontroller performs, in human readable formis best for large and complex applicationsis best when exact control at the bit and instruction level is requiredis portable between devices, even ones that use different types of microcontrollers
+
+<details><summary>Answer</summary>
+
+**Step-by-step human-readable listing ✔ · Exact bit/instruction control ✔**. Assembly is tied to one processor family, so it is not portable and not suited to big applications.
+
+</details>
+
+**Q2** (Practice Q18). What is stored on the flash memory of your microcontroller?the C source codethe assembly language version of the C source codethe machine language instructionsthe linker files
+
+<details><summary>Answer</summary>
+
+**The machine language instructions**. The compiler and linker turn C into a binary image of machine code; only that gets programmed into flash.
+
+</details>
+
+**Q3** (Practice set Q24 · Microcontroller). Is the USB LED lit after this runs? (1 = lit, 0 = off) 
+```
+ldi r18, 0b00011000
+out VPORTC_DIR, r18
+ldi r19, 0b01000001
+out VPORTC_OUT, r19
+
+```
+
+
+<details><summary>Answer</summary>
+
+**0**. Only PC3 and PC4 are outputs, and both are written 0. With the USB LED circuit on those pins it stays off.
+
+</details>
+
+**Q4** (Extra practice · TA-written, exam style). The Lab 7 buzzer loop takes 7576 clock cycles per full period of the square wave. Clock = 3.333 MHz. Tone frequency?
+
+<details><summary>Answer</summary>
+
+**440 Hz**. f = 3 333 333 / 7576 = 440 Hz.
+
+</details>
+
+**Q5** (Extra practice · TA-written, exam style). Which instruction loads the constant 27 into r16?
+
+<details><summary>Answer</summary>
+
+**ldi r16, 27**. ldi = load immediate.
+
+</details>
+
+**Q6** (Extra practice · TA-written, exam style). `dec r17` followed by `brne loop` repeats the loop until…
+
+<details><summary>Answer</summary>
+
+**r17 = 0**. brne branches while the result is not zero; it falls through when r17 reaches 0.
+
+</details>
+
+**Q7** (Extra practice · TA-written, exam style). To make PF6 an output in assembly you write 0b01000000 to…
+
+<details><summary>Answer</summary>
+
+**PORTF_DIR**. DIR bits set to 1 make the pin an output.
+
+</details>
+
+**Q8** (Extra practice · TA-written, exam style). 8-bit: 0b11111111 + 0b00000001 = ?
+
+<details><summary>Answer</summary>
+
+**0b00000000 with carry set**. 255 + 1 = 256 doesn’t fit in 8 bits: the register wraps to 0 and the carry flag is set.
+
+</details>
+
+<!--XQ-END-->

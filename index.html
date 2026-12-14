@@ -139,13 +139,14 @@ ol.flow{margin:0;padding-left:1.3em;display:grid;gap:6px;max-width:68ch}
   <div class="eyebrow">ESE 123 · Laboratory 7 · TA walkthrough</div>
   <h1>Assembly Language &amp; the Buzzer</h1>
   <p class="lede">Your board gets its brain. You plug in the ATmega4809 microcontroller, solder the piezo buzzer, and write your first program in <b>assembly language</b>, the language of the chip itself. The first version toggles the buzzer pin so fast you can’t hear it. Adding delay loops slows it to about 440 Hz, a note you <i>can</i> hear. Then you prepare the surface-mount LEDs for next week.</p>
-  <nav class="labnav" aria-label="All labs"><a href="https://cad281.github.io/ese123-fall2026/">⌂ Home</a><span>ESE 123 labs:</span><a href="https://cad281.github.io/ese123-lab1/">Lab 1</a> <a href="https://cad281.github.io/ese123-lab2/">Lab 2</a> <a href="https://cad281.github.io/ese123-lab3/">Lab 3</a> <a href="https://cad281.github.io/ese123-lab4/">Lab 4</a> <a href="https://cad281.github.io/ese123-lab5/">Lab 5</a> <a href="https://cad281.github.io/ese123-lab6/">Lab 6</a> <a href="https://cad281.github.io/ese123-lab7/" aria-current="page">Lab 7</a> <a href="https://cad281.github.io/ese123-lab8/">Lab 8</a> <a href="https://cad281.github.io/ese123-lab9/">Lab 9</a> <a href="https://cad281.github.io/ese123-lab10/">Lab 10</a> <a href="https://cad281.github.io/ese123-lab11/">Lab 11</a> <a href="https://cad281.github.io/ese123-lab12/">Lab 12</a></nav>
+  <nav class="labnav" aria-label="All labs"><a href="https://cad281.github.io/ese123-fall2026/">⌂ Home</a><a class="lec" href="https://cad281.github.io/ese123-fall2026/lecture/">Lecture notes</a><span>ESE 123 labs:</span><a href="https://cad281.github.io/ese123-lab1/">Lab 1</a> <a href="https://cad281.github.io/ese123-lab2/">Lab 2</a> <a href="https://cad281.github.io/ese123-lab3/">Lab 3</a> <a href="https://cad281.github.io/ese123-lab4/">Lab 4</a> <a href="https://cad281.github.io/ese123-lab5/">Lab 5</a> <a href="https://cad281.github.io/ese123-lab6/">Lab 6</a> <a href="https://cad281.github.io/ese123-lab7/" aria-current="page">Lab 7</a> <a href="https://cad281.github.io/ese123-lab8/">Lab 8</a> <a href="https://cad281.github.io/ese123-lab9/">Lab 9</a> <a href="https://cad281.github.io/ese123-lab10/">Lab 10</a> <a href="https://cad281.github.io/ese123-lab11/">Lab 11</a> <a href="https://cad281.github.io/ese123-lab12/">Lab 12</a></nav>
   <nav class="toc" aria-label="Sections">
     <a href="#cpu">1 · Run the program</a>
     <a href="#machine">2 · Machine code &amp; bits</a>
     <a href="#timing">3 · Counting clock cycles</a>
     <a href="#build">4 · Board assembly</a>
     <a href="#mplab">5 · MPLAB X step by step</a>
+    <a href="#lecture-exam">★ Lecture &amp; exam practice</a>
     <a href="#formulas">6 · Formula sheet</a>
     <a href="#practice">7 · Practice questions</a>
     <a href="#report">8 · Report guide</a>
@@ -273,6 +274,138 @@ ol.flow{margin:0;padding-left:1.3em;display:grid;gap:6px;max-width:68ch}
   </div>
 </section>
 
+<!--XQ-START-->
+<section class="lab" id="lecture-exam">
+  <div class="steps-tag">From the lectures &amp; the exams</div>
+  <h2>Lecture notes &amp; exam practice</h2>
+  <p>New to this? Read the lectures below first: each one explains the ideas behind this lab step by step, with the slides from class and a short quiz. Then try the exam-style questions.</p>
+  <div class="leclinks"><a href="https://cad281.github.io/ese123-fall2026/lecture/#numbers"><img loading="lazy" src="https://cad281.github.io/ese123-fall2026/lecture/img/image167.jpg" alt=""><b>14. Analog vs digital &amp; number systems</b><span>Analog signals are voltages proportional to something real. Digital signals use a few discrete levels, usually two (binary). Computers count in binary…</span><span class="pill">4-question lecture quiz</span></a><a href="https://cad281.github.io/ese123-fall2026/lecture/#mcu"><img loading="lazy" src="https://cad281.github.io/ese123-fall2026/lecture/img/image88.jpg" alt=""><b>15. Microcontrollers, the ALU &amp; assembly language</b><span>A microcontroller is a whole small computer on one chip: CPU, memory (flash + RAM) and peripherals (I/O pins, timers, ADC…). Its ALU does simple opera…</span><span class="pill">4-question lecture quiz</span></a></div>
+  <p class="small">All lectures: <a href="https://cad281.github.io/ese123-fall2026/lecture/">ESE 123 lecture notes</a></p>
+  <h3>Exam &amp; quiz practice · 8 questions for Lab 7</h3>
+  <p class="small">From the final review, the 2023 practice final, the 35-question practice set and the midterm review. For a number, type it (in the unit shown) and press <b>Check</b> (within 1.5% counts). Otherwise press <b>Show answer</b> and mark yourself. Your progress is saved in this browser.</p>
+  <div class="xq" id="xqLab"></div>
+<style>/* xq: self-check quiz used by the lecture page and the lab "Lecture & exam practice" sections */
+.xq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--f-mono);font-size:.85rem}
+.xq-bar .xq-meter{flex:1;min-width:140px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.xq-bar .xq-meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+ol.xq-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:xq}
+ol.xq-list>li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;counter-increment:xq}
+ol.xq-list>li.ok{border-left-color:var(--ok)}
+ol.xq-list>li.no{border-left-color:var(--warn)}
+.xq-src{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.xq-src::before{content:"Q" counter(xq) " · ";color:var(--accent);font-weight:600}
+.xq-q{max-width:72ch}
+.xq-q pre,.xq-e pre{font-family:var(--f-mono);font-size:.82rem;background:var(--scr);color:#dfe7ef;padding:10px 12px;border-radius:8px;overflow-x:auto;margin:6px 0}
+.xq-q code,.xq-e code{font-family:var(--f-mono);font-size:.88em}
+.xq-q img{max-width:min(100%,420px);border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px;background:#fff}
+.xq-q ul{margin:6px 0 0;padding-left:1.2em}
+.xq-opts{display:grid;gap:6px}
+.xq-opts label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.xq-opts label:hover{border-color:var(--accent)}
+.xq-opts label.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.xq-opts label.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.xq-opts input{margin-top:5px;accent-color:var(--accent)}
+.xq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xq-row input[type=text]{font:inherit;font-family:var(--f-mono);font-size:.9rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:150px}
+.xq-fb{font-family:var(--f-mono);font-size:.85rem}
+.xq-fb.ok{color:var(--ok)}.xq-fb.no{color:var(--warn)}
+.xq-ans{display:none;gap:6px;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.xq-ans.show{display:grid}
+.xq-ans b.xq-a{font-family:var(--f-mono)}
+.xq-e{font-size:.93rem;white-space:pre-line}
+.xq-self{display:flex;gap:6px;flex-wrap:wrap}
+/* lecture figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.figs figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid}
+.figs figure img{width:100%;height:auto;display:block;cursor:zoom-in;background:#222}
+.figs figcaption{font-size:.86rem;padding:8px 10px;color:var(--muted)}
+.figs.more figure img{aspect-ratio:4/3;object-fit:cover}
+dialog.zoom{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.zoom::backdrop{background:rgba(0,0,0,.82)}
+dialog.zoom img{max-width:96vw;max-height:90vh;display:block;border-radius:8px}
+dialog.zoom p{color:#eee;font-size:.9rem;margin:6px 0 0;max-width:none}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:8px;max-width:72ch}
+ol.steps li::marker{font-family:var(--f-mono);color:var(--accent);font-weight:600}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.ex h3::before{content:"Worked example · ";color:var(--accent);font-family:var(--f-mono);font-size:.8rem;font-weight:400}
+.ex ol{margin:0;padding-left:1.3em;display:grid;gap:4px;font-family:var(--f-mono);font-size:.9rem}
+.ex .res{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+.labchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.labchips a{font-family:var(--f-mono);font-size:.78rem;text-decoration:none;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
+.labchips a:hover{border-color:var(--accent)}
+details.raw{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+details.raw summary{cursor:pointer;font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+details.raw .rawtxt{margin-top:10px;font-size:.9rem;display:grid;gap:2px}
+details.raw .rawtxt h4{font-family:var(--f-display);font-size:1.05rem;margin:10px 0 2px}
+details.raw .rawtxt p{max-width:none}
+.tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.tocgrid a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.tocgrid a:hover{border-color:var(--accent)}
+.tocgrid a small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.leclinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.leclinks a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.leclinks a:hover{border-color:var(--accent)}
+.leclinks a b{font-family:var(--f-display);font-size:1.08rem}
+.leclinks a span{font-size:.88rem;color:var(--muted)}
+.leclinks img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#2a2f36}
+nav.labnav a.lec{font-weight:600}
+</style>
+<script>
+(()=>{/* xq quiz: xqRender(hostEl, items, storageKey). item = {src, q, img?, opts?, multi?, c?, a, e} (HTML allowed) */
+(function(){
+  const store=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const num=s=>{const m=String(s).replace(/<[^>]+>/g,'').replace(/,/g,'').match(/^\s*[−-]?\d*\.?\d+(e[−-]?\d+)?(?![0-9A-Za-z.×(])/i);return m?parseFloat(m[0].replace('−','-')):null};
+  const unit=s=>{const t=String(s).replace(/<[^>]+>/g,'').replace(/,/g,'').replace(/^\s*[−-]?\d*\.?\d+(e[−-]?\d+)?\s*/i,'');const u=t.split(/[\s(·,;]/)[0];return u&&u.length<6?u:''};
+  function render(host,items,key){
+    if(!host||!items||!items.length)return;
+    const st=store(key);
+    host.innerHTML=`<div class="xq-bar"><span class="xq-score"></span><span class="xq-meter"><i></i></span><button type="button" class="xq-reset">Start over</button></div><ol class="xq-list"></ol>`;
+    const ol=host.querySelector('ol'),sc=host.querySelector('.xq-score'),bar=host.querySelector('.xq-meter i');
+    const upd=()=>{const ok=Object.values(st).filter(v=>v===1).length;sc.textContent=`${ok} of ${items.length} correct`;bar.style.width=(100*ok/items.length)+'%';save(key,st)};
+    items.forEach((it,i)=>{
+      const id=it.id||String(i);const li=document.createElement('li');
+      const isNum=!it.opts&&num(it.a)!==null&&!it.noinput;
+      li.innerHTML=`<div class="xq-src">${it.src||''}</div><div class="xq-q">${it.q}${it.img?`<img loading="lazy" src="${it.img}" alt="Figure for this question">`:''}</div>`+
+        (it.opts?`<div class="xq-opts">${it.opts.map((o,k)=>`<label><input type="${it.multi?'checkbox':'radio'}" name="xq-${key}-${i}" value="${k}"><span>${o}</span></label>`).join('')}</div>`:'')+
+        `<div class="xq-row">${isNum?`<input type="text" inputmode="decimal" aria-label="Your answer" placeholder="${unit(it.a)?'answer in '+unit(it.a):'your answer'}">`:''}${(it.opts||isNum)?`<button type="button" class="xq-check">Check</button>`:''}<button type="button" class="xq-show">Show answer</button><span class="xq-fb" aria-live="polite"></span></div>`+
+        `<div class="xq-ans"><b class="xq-a">${it.a}</b><div class="xq-e">${it.e||''}</div>${(!it.opts&&!isNum)?`<div class="xq-self"><span class="small">Did you get it?</span><button type="button" data-v="1">Yes, I got it</button><button type="button" data-v="0">Not yet</button></div>`:''}</div>`;
+      ol.appendChild(li);
+      const ans=li.querySelector('.xq-ans'),fb=li.querySelector('.xq-fb');
+      const mark=v=>{st[id]=v;li.classList.toggle('ok',v===1);li.classList.toggle('no',v===0);upd()};
+      if(st[id]===1)li.classList.add('ok');else if(st[id]===0)li.classList.add('no');
+      li.querySelector('.xq-show').onclick=()=>ans.classList.toggle('show');
+      li.querySelectorAll('.xq-self button').forEach(b=>b.onclick=()=>mark(+b.dataset.v));
+      const chk=li.querySelector('.xq-check');
+      if(chk)chk.onclick=()=>{
+        if(it.opts){
+          const sel=[...li.querySelectorAll('input:checked')].map(x=>+x.value).sort().join(',');
+          if(!sel){fb.textContent='Pick an answer first.';fb.className='xq-fb';return}
+          const good=sel===[...it.c].sort().join(',');
+          li.querySelectorAll('.xq-opts label').forEach((l,k)=>{l.classList.toggle('right',it.c.includes(k));l.classList.toggle('wrong',!it.c.includes(k)&&l.querySelector('input').checked)});
+          fb.textContent=good?'✓ Correct':'✗ Not quite: see the green answer'+(it.multi?'s':'');fb.className='xq-fb '+(good?'ok':'no');ans.classList.add('show');mark(good?1:0);
+        }else{
+          const v=num(li.querySelector('input').value),t=num(it.a);
+          if(v===null){fb.textContent='Type a number first.';fb.className='xq-fb';return}
+          const good=Math.abs(v-t)<=Math.max(Math.abs(t)*0.015,1e-9);
+          fb.textContent=good?'✓ Correct':'✗ Not quite';fb.className='xq-fb '+(good?'ok':'no');ans.classList.add('show');mark(good?1:0);
+        }
+      };
+    });
+    host.querySelector('.xq-reset').onclick=()=>{for(const k in st)delete st[k];ol.querySelectorAll('li').forEach(l=>{l.classList.remove('ok','no');l.querySelector('.xq-ans').classList.remove('show');l.querySelector('.xq-fb').textContent='';l.querySelectorAll('input').forEach(x=>{x.checked=false;if(x.type==='text')x.value=''});l.querySelectorAll('label').forEach(x=>x.classList.remove('right','wrong'))});upd()};
+    upd();
+  }
+  window.xqRender=render;
+  /* click-to-zoom for lecture figures */
+  document.addEventListener('click',e=>{const img=e.target.closest('.figs img');if(!img)return;let d=document.querySelector('dialog.zoom');
+    if(!d){d=document.createElement('dialog');d.className='zoom';d.innerHTML='<img alt=""><p></p>';d.onclick=()=>d.close();document.body.appendChild(d)}
+    d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt;d.querySelector('p').textContent=img.alt;d.showModal()});
+})();
+
+xqRender(document.getElementById('xqLab'),[{"id": "P17", "src": "Practice Q17", "q": "Assembly code: (select all that apply)<ul><li>is a step by step listing of the actual instructions the microcontroller performs, in human readable form<\/li><li>is best for large and complex applications<\/li><li>is best when exact control at the bit and instruction level is required<\/li><li>is portable between devices, even ones that use different types of microcontrollers<\/li><\/ul>", "img": null, "a": "Step-by-step human-readable listing ✔ · Exact bit/instruction control ✔", "e": "Assembly is tied to one processor family, so it is not portable and not suited to big applications."}, {"id": "P18", "src": "Practice Q18", "q": "What is stored on the flash memory of your microcontroller?<ul><li>the C source code<\/li><li>the assembly language version of the C source code<\/li><li>the machine language instructions<\/li><li>the linker files<\/li><\/ul>", "img": null, "a": "The machine language instructions", "e": "The compiler and linker turn C into a binary image of machine code; only that gets programmed into flash."}, {"id": "PQ24", "src": "Practice set Q24 · Microcontroller", "q": "Is the USB LED lit after this runs? (1 = lit, 0 = off)<br><pre>ldi r18, 0b00011000\nout VPORTC_DIR, r18\nldi r19, 0b01000001\nout VPORTC_OUT, r19\n<\/pre>", "img": null, "a": "0", "e": "Only PC3 and PC4 are outputs, and both are written 0. With the USB LED circuit on those pins it stays off."}, {"id": "X7-0", "src": "Extra practice · TA-written, exam style", "q": "The Lab 7 buzzer loop takes 7576 clock cycles per full period of the square wave. Clock = 3.333 MHz. Tone frequency?", "opts": ["440 Hz", "880 Hz", "220 Hz", "3.33 kHz"], "c": [0], "a": "440 Hz", "e": "f = 3 333 333 / 7576 = 440 Hz."}, {"id": "X7-1", "src": "Extra practice · TA-written, exam style", "q": "Which instruction loads the constant 27 into r16?", "opts": ["mov r16, 27", "ldi r16, 27", "add r16, 27", "out r16, 27"], "c": [1], "a": "ldi r16, 27", "e": "ldi = load immediate."}, {"id": "X7-2", "src": "Extra practice · TA-written, exam style", "q": "`dec r17` followed by `brne loop` repeats the loop until…", "opts": ["r17 = 255", "r17 = 0", "r17 = 1", "the carry is set"], "c": [1], "a": "r17 = 0", "e": "brne branches while the result is not zero; it falls through when r17 reaches 0."}, {"id": "X7-3", "src": "Extra practice · TA-written, exam style", "q": "To make PF6 an output in assembly you write 0b01000000 to…", "opts": ["PORTF_OUT", "PORTF_DIR", "PORTF_IN", "r6"], "c": [1], "a": "PORTF_DIR", "e": "DIR bits set to 1 make the pin an output."}, {"id": "X7-4", "src": "Extra practice · TA-written, exam style", "q": "8-bit: 0b11111111 + 0b00000001 = ?", "opts": ["0b00000000 with carry set", "0b100000000", "0b11111111", "0b00000001"], "c": [0], "a": "0b00000000 with carry set", "e": "255 + 1 = 256 doesn’t fit in 8 bits: the register wraps to 0 and the carry flag is set."}],'ese123-lab7-exam');})();
+</script>
+</section>
+<!--XQ-END-->
 <section class="lab" id="formulas">
   <div class="steps-tag">Keep this open during the lab</div>
   <h2>6 · Formula sheet: what, when, and an example</h2>
